@@ -48,7 +48,9 @@ BundleBuilder >> copyAll: aCollection to: aDirectory [
 		origin := each asFileReference.
 		dest := (aDirectory asFileReference ensureCreateDirectory) / origin basename.
 		dest ensureDelete.
-		origin copyTo: dest ]
+		origin copyTo: dest.
+		origin isDirectory 
+			ifTrue: [ origin copyAllTo: dest ] ]
 ]
 
 { #category : 'actions' }

@@ -39,7 +39,8 @@ WindowsBundleBuilder class >> makeGTK4BundleFromDir: msysRootDir [
 			"extra for general use"
 			'libarchive-13.dll' );
 		copyAllDependenciesTo: 'gtk4';
-		copyAll: { msysRootDir, '\share\glib-2.0\schemas\gschemas.compiled' } to: 'gtk4'
+		copyAll: { msysRootDir, '\share\glib-2.0\schemas\gschemas.compiled' } to: 'gtk4';
+		copyAll: { msysRootDir, '\share\gtksourceview-5' } to: 'gtk4\share'
 ]
 
 { #category : 'private - actions' }
