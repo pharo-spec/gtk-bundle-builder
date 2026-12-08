@@ -78,7 +78,8 @@ MacBundleBuilder class >> makeGTK4BundleARMFull [
 		bundlePath: 'Plugins';
 		copyAllDependenciesTo: 'gtk4';
 		fixRPathsOn: 'gtk4';
-		copyAll: #('/opt/homebrew/share/glib-2.0/schemas/gschemas.compiled') to: 'gtk4'
+		copyAll: #('/opt/homebrew/share/glib-2.0/schemas/gschemas.compiled') to: 'gtk4';
+		copyAll: #('/opt/homebrew/share/gtksourceview-5/schemas/gschemas.compiled') to: 'gtk4/share'
 ]
 
 { #category : 'script' }
@@ -91,7 +92,8 @@ MacBundleBuilder class >> makeGTK4BundleFull [
 		bundlePath: 'Plugins';
 		copyAllDependenciesTo: 'gtk4';
 		fixRPathsOn: 'gtk4';
-		copyAll: #('/usr/local/share/glib-2.0/schemas/gschemas.compiled') to: 'gtk4'
+		copyAll: #('/usr/local/share/glib-2.0/schemas/gschemas.compiled') to: 'gtk4';
+		copyAll: #('/usr/local/share/gtksourceview-5/schemas/gschemas.compiled') to: 'gtk4/share'
 ]
 
 { #category : 'accessing' }
