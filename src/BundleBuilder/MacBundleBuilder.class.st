@@ -79,7 +79,7 @@ MacBundleBuilder class >> makeGTK4BundleARMFull [
 		copyAllDependenciesTo: 'gtk4';
 		fixRPathsOn: 'gtk4';
 		copyAll: #('/opt/homebrew/share/glib-2.0/schemas/gschemas.compiled') to: 'gtk4';
-		copyAll: #('/opt/homebrew/share/gtksourceview-5/schemas/gschemas.compiled') to: 'gtk4/share'
+		copyAll: #('/opt/homebrew/share/gtksourceview-5') to: 'gtk4/share'
 ]
 
 { #category : 'script' }
