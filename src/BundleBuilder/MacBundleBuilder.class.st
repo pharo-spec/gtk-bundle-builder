@@ -93,7 +93,7 @@ MacBundleBuilder class >> makeGTK4BundleFull [
 		copyAllDependenciesTo: 'gtk4';
 		fixRPathsOn: 'gtk4';
 		copyAll: #('/usr/local/share/glib-2.0/schemas/gschemas.compiled') to: 'gtk4';
-		copyAll: #('/usr/local/share/gtksourceview-5/schemas/gschemas.compiled') to: 'gtk4/share'
+		copyAll: #('/usr/local/share/gtksourceview-5') to: 'gtk4/share'
 ]
 
 { #category : 'accessing' }

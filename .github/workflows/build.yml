@@ -47,6 +47,7 @@ jobs:
           cp gtk4/*.dylib $VM_DIR/Pharo.app/Contents/MacOS/Plugins/
           mkdir -p $VM_DIR/Pharo.app/Contents/Resources/glib-2.0/schemas
           cp gtk4/*.compiled $VM_DIR/Pharo.app/Contents/Resources/glib-2.0/schemas/
+          cp -R gtk4/share $VM_DIR/Pharo.app/Contents/Resources/
           codesign --remove-signature $VM_DIR/Pharo.app
           codesign --force --deep --sign - $VM_DIR/Pharo.app
 
@@ -93,7 +94,7 @@ jobs:
           $PHARO --headless Pharo.image eval "Metacello new repository: 'gitlocal://./src'; baseline: 'BundleBuilder'; load. (Smalltalk globals at: #WindowsBundleBuilder) makeGTK4BundleFromDir: '$MSYS2_PATH\clang64'"
           cp -R pharo-vm $VM_NAME
           ls -R
-          cp -f gtk4/* $VM_NAME/
+          cp -Rf gtk4/* $VM_NAME/
           ls -R
         shell: bash
   
