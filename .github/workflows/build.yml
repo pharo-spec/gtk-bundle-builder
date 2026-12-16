@@ -57,6 +57,30 @@ jobs:
           name: pharo-vm-Darwin-${{ matrix.arch }}-gtk-stable
           path: pharo-vm-Darwin-${{ matrix.arch }}-gtk-stable/*.app
 
+      - name: Write INSTALL
+        run: |
+          cat > gtk4/INSTALL.txt <<'EOF'
+          Pharo GTK bundle for macOS arm64 (Apple Silicon)
+          ==================================================
+
+          Adds GTK4 support to a Pharo VM (Pharo.app).
+
+          Install: merge the bundle into Pharo.app/Contents as follows:
+
+              *.dylib            ->  Pharo.app/Contents/MacOS/Plugins/
+              gschemas.compiled  ->  Pharo.app/Contents/Resources/glib-2.0/schemas/
+              share/             ->  Pharo.app/Contents/Resources/share/
+
+          Note: after modifying a signed app you must re-sign it, e.g.
+              codesign --force --deep --sign - Pharo.app
+          EOF
+
+      - name: Archive GTK bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: gtk-bundle-darwin-${{ matrix.arch }}
+          path: gtk4
+
   build-windows:
     name: Build on Windows
     runs-on: windows-2025
@@ -103,6 +127,34 @@ jobs:
         with:
           name: ${{ env.VM_NAME }}
           path: ${{ env.VM_NAME }}
+
+      - name: Write INSTALL
+        shell: bash
+        run: |
+          cat > gtk4/INSTALL.txt <<'EOF'
+          Pharo GTK bundle for Windows x86_64
+          ===================================
+
+          Adds GTK4 support to a Pharo VM.
+
+          Install: extract these files into your Pharo VM directory (the one
+          containing Pharo.exe), keeping this exact layout:
+
+              Pharo.exe
+              gschemas.compiled
+              share\gtksourceview-5\...
+              *.dll
+
+          Everything (DLLs, gschemas.compiled, share/) must sit directly next
+          to Pharo.exe - the VM looks for them there at startup. Do not put
+          them in a subfolder.
+          EOF
+
+      - name: Archive GTK bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: gtk-bundle-windows-x86_64
+          path: gtk4
 
   release:
     name: Create GitHub Release
